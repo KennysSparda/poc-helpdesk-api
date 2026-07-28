@@ -126,27 +126,26 @@ A base das rotas da API responde em `/api/tickets`.
 
 ---
 
-## 📜 Histórico de Setup & Comandos
+## Populando banco de dados com uma fabrica de tickets
 
-Comandos utilizados durante a estruturação inicial da aplicação:
+Com a aplicação online, você pode abrir o terminal e rodar o Tinker:
 
-```bash
-# Habilitação das rotas de API e Sanctum
-./vendor/bin/sail artisan install:api
+```Bash
+php artisan tinker
+```
 
-# Criação da Migration, Model e Factory do Ticket
-./vendor/bin/sail artisan make:model Ticket -m -f
+E então executar o comando para criar 10 registros de uma vez:
 
-# Criação do Controller REST com métodos de API
-./vendor/bin/sail artisan make:controller Api/TicketController --model=Ticket --api
-
-# Execução das migrations
-./vendor/bin/sail artisan migrate
+```PHP
+App\Models\Ticket::factory(10)->create();y
 ```
 
 ---
 
 ## 🎯 Próximos Passos (Backlog)
 
-- [ ] Criar Service de Integração com API de LLM (Gemini API)
-- [ ] Implementar processamento assíncrono de rascunhos via **Laravel Queues / Jobs**
+- [x] Criar Service de Integração com API de LLM (Gemini API)
+- [o] Implementar processamento assíncrono de rascunhos via **Laravel Queues / Jobs**
+- [ ] Base de testes de integração
+- [ ] Refatoração de validação de input
+- [ ] Padronização de status com enums

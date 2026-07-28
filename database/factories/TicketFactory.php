@@ -18,7 +18,11 @@ class TicketFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'titulo' => $this->faker->sentence(4), // Gera uma frase curta para o título
+            'descricao_cliente' => $this->faker->paragraph(), // Gera um texto descritivo
+            'status' => $this->faker->randomElement(['aberto', 'em_atendimento', 'resolvido']), // Escolhe um status aleatório
         ];
     }
 }
+
+

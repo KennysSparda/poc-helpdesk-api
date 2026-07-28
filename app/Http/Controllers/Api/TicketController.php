@@ -15,17 +15,23 @@ class TicketController extends Controller
 
     public function index()
     {
-        return response()->json(Ticket::orderBy('created_at', 'desc')->get());
+        // Retorna apenas os tickets do usuário logado
+        $tickets = Ticket::where('user_id', auth()->id())
+            ->orderBy('created_at', 'desc')
+            ->get();
+
+        return response()->json($tickets);
     }
 
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'titulo' => 'required|string|max:255',
+            'titulo'            => 'required|string|max:255',
             'descricao_cliente' => 'required|string',
         ]);
 
-        $validated['status'] = 'aberto';
+        $validated['status']  = 'aberto';
+        $validated['user_id'] = auth()->id(); // Vincula ao usuário autenticado
 
         $ticket = Ticket::create($validated);
 
@@ -36,17 +42,28 @@ class TicketController extends Controller
 
     public function show(Ticket $ticket)
     {
+        // Trava de BOLA (Broken Object Level Authorization)
+        if ($ticket->user_id !== auth()->id()) {
+            abort(403, 'Acesso não autorizado.');
+        }
+
         return response()->json($ticket);
     }
 
     public function update(Request $request, Ticket $ticket)
     {
+        // Trava de BOLA
+        if ($ticket->user_id !== auth()->id()) {
+            abort(403, 'Acesso não autorizado.');
+        }
+
         $validated = $request->validate([
-            'titulo' => 'sometimes|string|max:255',
+            'titulo'            => 'sometimes|string|max:255',
             'descricao_cliente' => 'sometimes|string',
-            'rascunho_ia' => 'nullable|string',
-            'resposta_final' => 'nullable|string',
-            'status' => 'sometimes|string|in:aberto,respondido,resolvido',
+            'rascunho_ia'        => 'nullable|string',
+            'resposta_final'    => 'nullable|string',
+            // Adicionados status utilizados nos testes e fluxo de trabalho
+            'status'            => 'sometimes|string|in:aberto,em_andamento,respondido,resolvido,fechado,cancelado',
         ]);
 
         $ticket->update($validated);
@@ -54,10 +71,4 @@ class TicketController extends Controller
         return response()->json($ticket);
     }
 
-    public function destroy(Ticket $ticket)
-    {
-        $ticket->delete();
-
-        return response()->json(null, 204);
-    }
 }
