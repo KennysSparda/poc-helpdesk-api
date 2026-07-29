@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Enums\TicketStatus;
 
 class Ticket extends Model
 {
@@ -22,5 +23,14 @@ class Ticket extends Model
         'rascunho_ia',
         'resposta_final',
         'respondido_em'
+    ];
+
+    /**
+     * Os atributos que devem ser convertidos (Casts).
+     *
+     * @var array<string, string>
+     */
+    protected $casts = [
+        'status' => TicketStatus::class,
     ];
 }

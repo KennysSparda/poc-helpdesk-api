@@ -20,7 +20,7 @@ class TicketFactory extends Factory
         return [
             'titulo' => $this->faker->sentence(4), // Gera uma frase curta para o título
             'descricao_cliente' => $this->faker->paragraph(), // Gera um texto descritivo
-            'status' => $this->faker->randomElement(['aberto', 'em_atendimento', 'resolvido']), // Escolhe um status aleatório
+            'status' => $this->faker->randomElement([ABERTO, EM_ANDAMENTO, FECHADO]), // Escolhe um status aleatório
         ];
     }
 }

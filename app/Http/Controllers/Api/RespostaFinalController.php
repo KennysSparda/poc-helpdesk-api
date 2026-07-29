@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Enums\TicketStatus;
 use App\Models\Ticket;
 use Illuminate\Http\Request;
 
@@ -23,7 +24,7 @@ class RespostaFinalController extends Controller
 
         $ticket->update([
             'resposta_final' => $validated['resposta_final'],
-            'status' => 'resolvido',
+            'status' => FECHADO,
             'respondido_em' => now(),
         ]);
 

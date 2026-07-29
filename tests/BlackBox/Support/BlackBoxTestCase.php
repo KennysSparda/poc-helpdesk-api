@@ -12,16 +12,9 @@ use PHPUnit\Framework\TestCase;
  * a ideia é bater na API real (local, staging ou ambiente controlado)
  * via HTTP puro, sem nenhum atalho do framework (sem RefreshDatabase,
  * sem actingAs(), sem acesso a models). Isso simula exatamente o que
- * um atacante externo, sem acesso ao código, enxergaria.
+ * uma dependencia externa, sem acesso ao código, enxergaria.
  *
- * Configure via variáveis de ambiente (export no shell, .env.testing,
- * ou phpunit.xml <php><env name="..."/></php>):
- *
- *   API_BASE_URL      -> ex: http://localhost:8000
- *   API_TOKEN_USER_A  -> Bearer token de um usuário "dono" dos tickets de teste
- *   API_TOKEN_USER_B  -> Bearer token de OUTRO usuário (testes de IDOR/BOLA)
- *   API_TOKEN_AGENT   -> Bearer token de um agente/atendente (se existir esse papel)
- *   API_TOKEN_ADMIN   -> Bearer token de admin (opcional)
+ *   API_BASE_URL      -> ex: http://localhost
  *
  * ATENÇÃO: a suíte de segurança dispara payloads de injeção, IDs
  * inválidos e rajadas de requisição (teste de rate limit). Nunca
