@@ -6,8 +6,9 @@ use App\Http\Controllers\Controller;
 use App\Models\Ticket;
 use App\Services\RascunhoIaService;
 use App\Enums\TicketStatus;
-use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
+use App\Http\Requests\StoreTicketRequest;
+use App\Http\Requests\UpdateTicketRequest;
+use Illuminate\Http\JsonResponse;
 
 class TicketController extends Controller
 {
@@ -15,22 +16,18 @@ class TicketController extends Controller
     {
     }
 
-    public function index()
+    public function index(): JsonResponse
     {
-        // Retorna apenas os tickets do usuário logado
         $tickets = Ticket::orderBy('created_at', 'desc')->get();
 
         return response()->json($tickets);
     }
 
-    public function store(Request $request)
+    public function store(StoreTicketRequest $request): JsonResponse
     {
-        $validated = $request->validate([
-            'titulo'            => 'required|string|max:255',
-            'descricao_cliente' => 'required|string',
-        ]);
+        $validated = $request->validated();
 
-        // Utilizando o Enum como fonte de verdade para o status inicial
+        // Atribui o status inicial usando o Enum como fonte de verdade
         $validated['status'] = TicketStatus::ABERTO->value;
 
         $ticket = Ticket::create($validated);
@@ -40,22 +37,14 @@ class TicketController extends Controller
         return response()->json($ticket, 201);
     }
 
-    public function show(Ticket $ticket)
+    public function show(Ticket $ticket): JsonResponse
     {
         return response()->json($ticket);
     }
 
-    public function update(Request $request, Ticket $ticket)
+    public function update(UpdateTicketRequest $request, Ticket $ticket): JsonResponse
     {
-        $validated = $request->validate([
-            'titulo'            => 'sometimes|string|max:255',
-            'descricao_cliente' => 'sometimes|string',
-            'rascunho_ia'       => 'nullable|string',
-            'resposta_final'    => 'nullable|string',
-            'status'            => ['sometimes', Rule::enum(TicketStatus::class)],
-        ]);
-
-        $ticket->update($validated);
+        $ticket->update($request->validated());
 
         return response()->json($ticket);
     }
