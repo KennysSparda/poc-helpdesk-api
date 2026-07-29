@@ -58,12 +58,14 @@ Para encerrar os containers ao terminar o trabalho:
 
 A base das rotas da API responde em `/api/tickets`.
 
-| Método | Endpoint            | Descrição                                      |
-| :----- | :------------------ | :--------------------------------------------- |
-| `GET`  | `/api/tickets`      | Lista todos os tickets cadastrados             |
-| `POST` | `/api/tickets`      | Cria um novo ticket de suporte                 |
-| `GET`  | `/api/tickets/{id}` | Exibe os detalhes de um ticket específico      |
-| `PUT`  | `/api/tickets/{id}` | Atualiza o status e/ou insere o rascunho de IA |
+| Método | Endpoint                  | Descrição                                      |
+| :----- | :------------------------ | :--------------------------------------------- |
+| `GET`  | `/api/tickets`            | Lista todos os tickets cadastrados             |
+| `POST` | `/api/tickets`            | Cria um novo ticket de suporte                 |
+| `GET`  | `/api/tickets/{id}`       | Exibe os detalhes de um ticket específico      |
+| `PUT`  | `/api/tickets/{id}`       | Atualiza o status e/ou insere o rascunho de IA |
+| `POST` | `/api/tickets/{id}/draft` |                                                |
+| `POST` | `/api/tickets/{id}/reply` |                                                |
 
 ---
 

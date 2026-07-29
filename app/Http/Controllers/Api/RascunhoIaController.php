@@ -14,7 +14,7 @@ class RascunhoIaController extends Controller
     }
 
     /**
-     * POST /api/tickets/{ticket}/rascunho-ia
+     * POST /api/tickets/{ticket}/draft
      *
      * Dispara uma (re)geração do rascunho via IA. Não devolve o texto na
      * hora porque a geração é assíncrona (feita pelo n8n) — por isso o
@@ -30,7 +30,7 @@ class RascunhoIaController extends Controller
     }
 
     /**
-     * PATCH /api/tickets/{ticket}/rascunho-ia
+     * PATCH /api/tickets/{ticket}/draft
      *
      * Salva o texto do rascunho. Usado tanto pelo agente (edição manual,
      * botão "Salvar Rascunho") quanto pelo próprio n8n, como callback,

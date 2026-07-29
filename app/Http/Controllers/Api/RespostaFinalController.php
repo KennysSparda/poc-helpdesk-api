@@ -9,7 +9,7 @@ use Illuminate\Http\Request;
 class RespostaFinalController extends Controller
 {
     /**
-     * POST /api/tickets/{ticket}/resposta-final
+     * POST /api/tickets/{ticket}/reply
      *
      * Publica a resposta final pro cliente e resolve o chamado.
      * Antes disso, o cliente só enxerga "em análise" — o rascunho

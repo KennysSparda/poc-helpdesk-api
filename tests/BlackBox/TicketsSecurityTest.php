@@ -22,7 +22,7 @@ class TicketsSecurityTest extends BlackBoxTestCase
     // -----------------------------------------------------------
     // API2:2023 - Broken Authentication
     // -----------------------------------------------------------
-
+    #[Group('auth')]
     #[DataProvider('endpointsProvider')]
     public function test_endpoint_sem_token_retorna_401(string $method, string $path): void
     {
@@ -37,6 +37,7 @@ class TicketsSecurityTest extends BlackBoxTestCase
         );
     }
 
+    #[Group('auth')]
     public function test_token_invalido_retorna_401(): void
     {
         $response = $this->http->get('api/tickets', [
@@ -62,6 +63,7 @@ class TicketsSecurityTest extends BlackBoxTestCase
     // dados de outra pessoa/departamento.
     // -----------------------------------------------------------
 
+    #[Group('auth')]
     public function test_usuario_b_nao_consegue_ler_ticket_do_usuario_a(): void
     {
         $created = $this->createTicket('A', ['title' => 'Ticket privado do usuário A']);
@@ -78,6 +80,7 @@ class TicketsSecurityTest extends BlackBoxTestCase
         );
     }
 
+    #[Group('auth')]
     public function test_usuario_b_nao_consegue_atualizar_ticket_do_usuario_a(): void
     {
         $created = $this->createTicket('A');
@@ -95,6 +98,7 @@ class TicketsSecurityTest extends BlackBoxTestCase
         );
     }
 
+    #[Group('auth')]
     public function test_listagem_nao_vaza_tickets_de_outros_usuarios(): void
     {
         $marca = 'Ticket exclusivo do A ' . uniqid();
@@ -164,6 +168,7 @@ class TicketsSecurityTest extends BlackBoxTestCase
     // restrito a um papel de agente/sistema, não ao solicitante comum.
     // -----------------------------------------------------------
 
+    #[Group('auth')]
     public function test_usuario_comum_nao_deveria_inserir_rascunho_de_ia(): void
     {
         $created = $this->createTicket('A');

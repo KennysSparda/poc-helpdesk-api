@@ -13,15 +13,15 @@ class RascunhoIaService
      *
      * É "fire-and-forget": não esperamos o texto de volta aqui. O n8n
      * processa em background e devolve o resultado depois, chamando de
-     * volta PATCH /api/tickets/{ticket}/rascunho-ia.
+     * volta PATCH /api/tickets/{ticket}/draft.
      */
     public function solicitarRascunho(Ticket $ticket): void
     {
         $baseUrl = config('services.n8n.uri');
         $port = config('services.n8n.port');
-        
+
         $url = "{$baseUrl}:{$port}/webhook/gerar-rascunho";
-        
+
         try {
             Http::timeout(3)->post($url, [
                 'id' => $ticket->id,

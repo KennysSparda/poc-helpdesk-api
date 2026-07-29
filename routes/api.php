@@ -13,12 +13,14 @@ Route::middleware(['throttle:60,1'])->group(function () {
         ->except(['destroy'])
         ->whereNumber('ticket');
 
-    Route::apiSingleton('tickets.rascunho-ia', RascunhoIaController::class)
+    // rascunho-ia -> draft
+    Route::apiSingleton('tickets.draft', RascunhoIaController::class)
         ->creatable()
         ->only(['store', 'update'])
         ->whereNumber('ticket');
 
-    Route::apiSingleton('tickets.resposta-final', RespostaFinalController::class)
+    // resposta-final -> reply
+    Route::apiSingleton('tickets.reply', RespostaFinalController::class)
         ->creatable()
         ->only(['store'])
         ->whereNumber('ticket');
