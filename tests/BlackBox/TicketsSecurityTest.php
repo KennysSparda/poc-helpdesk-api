@@ -92,4 +92,23 @@ class TicketsSecurityTest extends BlackBoxTestCase
         );
         $this->assertLessThan(500, $response->getStatusCode());
     }
+
+    public function test_criacao_em_rajada_aciona_rate_limit_em_algum_momento(): void
+    {
+        $statusCodes = [];
+
+        for ($i = 0; $i < 35; $i++) {
+            $response = $this->http->post('api/tickets', [
+                'headers' => $this->headers('A'),
+                'json'    => ['title' => "Rajada {$i}", 'description' => 'teste de rate limit'],
+            ]);
+            $statusCodes[] = $response->getStatusCode();
+        }
+
+        $this->assertContains(
+            429,
+            $statusCodes,
+            'Nenhuma resposta 429 em 40 requisições seguidas — possível ausência de rate limiting.'
+        );
+    }
 }

@@ -6,7 +6,7 @@ use App\Http\Controllers\Api\RascunhoIaController;
 use App\Http\Controllers\Api\RespostaFinalController;
 
 // Proteção básica contra rajadas (ex: 60 requisições por minuto por IP)
-Route::middleware(['throttle:60,1'])->group(function () {
+Route::middleware(['throttle:30,1'])->group(function () {
 
     // CRUD do recurso "tickets" (sem a ação de exclusão)
     Route::apiResource('tickets', TicketController::class)

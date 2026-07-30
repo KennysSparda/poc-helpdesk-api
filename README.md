@@ -142,12 +142,52 @@ E então executar o comando para criar 10 registros de uma vez:
 App\Models\Ticket::factory(10)->create();y
 ```
 
+## Testes
+
+Executar bateria de testes:
+
+```bash
+./vendor/bin/sail artisan test
+```
+
+Resultado esperado:
+
+```bash
+   PASS  Tests\Unit\ExampleTest
+  ✓ that true is true
+
+   PASS  Tests\Feature\ExampleTest
+  ✓ the application returns a successful response                                                     0.13s
+
+   PASS  Tests\BlackBox\TicketsFunctionalTest
+  ✓ lista tickets retorna 200 e formato esperado                                                      0.06s
+  ✓ cria ticket com dados validos retorna 201                                                         3.05s
+  ✓ cria ticket sem campos obrigatorios retorna 422                                                   0.05s
+  ✓ exibe ticket existente retorna 200 com dados corretos                                             3.11s
+  ✓ exibe ticket inexistente retorna 404                                                              0.04s
+  ✓ atualiza status do ticket retorna 200 e persiste                                                  3.13s
+
+   PASS  Tests\BlackBox\TicketsSecurityTest
+  ✓ criacao ignora campos que o cliente nao deveria controlar                                         3.06s
+  ✓ campos de texto resistem a payloads maliciosos with data set "sql injection simples"              0.07s
+  ✓ campos de texto resistem a payloads maliciosos with data set "sql injection drop table"           0.03s
+  ✓ campos de texto resistem a payloads maliciosos with data set "xss script tag"                     0.03s
+  ✓ campos de texto resistem a payloads maliciosos with data set "xss img onerror"                    0.03s
+  ✓ campos de texto resistem a payloads maliciosos with data set "template injection"                 0.03s
+  ✓ campos de texto resistem a payloads maliciosos with data set "null byte"                          0.03s
+  ✓ payload extremamente grande e rejeitado ou limitado                                               1.10s
+  ✓ criacao em rajada aciona rate limit em algum momento                                              1.06s
+
+  Tests:    17 passed (22 assertions)
+  Duration: 15.11s
+```
+
 ---
 
 ## 🎯 Próximos Passos (Backlog)
 
 - [x] Criar Service de Integração com API de LLM (Gemini API)
-- [o] Implementar processamento assíncrono de rascunhos via **Laravel Queues / Jobs**
-- [ ] Base de testes de integração
-- [ ] Refatoração de validação de input
-- [ ] Padronização de status com enums
+- [x] Base de testes de integração
+- [x] Refatoração de validação de input
+- [x] Padronização de status com enums
+- [ ] Implementar processamento assíncrono de rascunhos via **Laravel Queues / Jobs**
